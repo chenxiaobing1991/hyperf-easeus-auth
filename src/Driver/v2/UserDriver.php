@@ -30,11 +30,21 @@ class UserDriver extends AbstractDriver
     }
 
     /**
-     * 
+     * 获取在职树状员工
      * @return mixed|null
      */
     public function tree()
     {
         return $this->request('/api/v2/base/user/tree', 'get');
+    }
+
+    /**
+     * 获取树状员工(通用)
+     * @param array $filter
+     * @return array
+     */
+    public function regularTree(?int $status = null): array
+    {
+        return $this->request('/api/v2/base/user/tree?status=' . $status, 'get');
     }
 }

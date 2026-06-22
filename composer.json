@@ -1,7 +1,6 @@
 {
   "name": "cxb1991/hyperf-easeus-auth",
-  "description": "easeus  sso1",
-  "version":"1.1.0",
+  "description": "Easeus Auth",
   "type": "library",
   "license": "MIT",
   "homepage": "",
