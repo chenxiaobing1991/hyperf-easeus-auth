@@ -35,7 +35,7 @@ class UserDriver extends AbstractDriver
      */
     public function tree()
     {
-        return $this->request('/api/v2/base/user/tree', 'get');
+        return $this->regularTree(10);
     }
 
     /**
@@ -45,6 +45,6 @@ class UserDriver extends AbstractDriver
      */
     public function regularTree(?int $status = null): array
     {
-        return $this->request('/api/v2/base/user/tree?status=' . $status, 'get');
+        return $this->request('/api/v2/base/user/regular-tree?status=' . $status, 'get');
     }
 }
