@@ -1,15 +1,13 @@
 <?php
 
 
-namespace Cxb\Hyperf\Easeus\Auth\Driver\v2;
+namespace Cxb\Hyperf\Easeus\Auth\Driver;
 
-
-use Cxb\Hyperf\Easeus\Auth\AbstractDriver;
 
 /**
  * 权限模块
  * Class UserRoleDriver
- * @package Cxb\Hyperf\Easeus\Auth\Driver\v2
+ * @package Cxb\Hyperf\Easeus\Auth\Driver
  */
 class UserRoleDriver extends AbstractDriver
 {
