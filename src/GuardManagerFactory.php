@@ -46,23 +46,22 @@ class GuardManagerFactory
         if (isset($this->guards[$name])) {
             return $this->guards[$name];
         }
-
         if (!isset($this->config['guards'][$name])) {
             throw new GuardNotFoundException("Does not support this guard: {$name}");
         }
-
-        $config    = new Config($this->config['guards'][$name]);
-        $parser    = new JsonResponseParser(0);
+        $config = new Config($this->config['guards'][$name]);
+        $parser = new JsonResponseParser(0);
         $transport = new GuzzleTransport($config->getAddress());
-        $alias     = $this->config['alias'] ?? null;
+        $alias = $this->config['alias'] ?? null;
 
         return $this->guards[$name] = make(GuardManager::class, [
-            'config'    => $config,
-            'parser'    => $parser,
+            'config' => $config,
+            'parser' => $parser,
             'transport' => $transport,
-            'alias'     => $alias,
+            'alias' => $alias,
         ]);
     }
+
 
     /**
      * 注册引擎

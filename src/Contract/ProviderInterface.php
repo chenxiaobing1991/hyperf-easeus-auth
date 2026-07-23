@@ -15,4 +15,7 @@ interface ProviderInterface
      * 获取凭证
      */
     public function getCredentials(): Credentials;
+
+
+    public function parseToken(): ?string;
 }

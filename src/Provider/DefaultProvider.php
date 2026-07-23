@@ -18,16 +18,21 @@ class DefaultProvider implements ProviderInterface
 {
     protected string $headerName = 'Authorization';
 
-    #[Inject]
-    protected ServerRequestInterface $request;
+    protected ?array $config;
 
-    #[Inject]
-    protected ConfigInterface $config;
+    /**
+     * @param ConfigInterface $config
+     * @param ServerRequestInterface $request
+     */
+    public function __construct(ConfigInterface $config, protected ServerRequestInterface $request)
+    {
+        $this->config = $config->get('auth', []);
+    }
 
     /**
      * @return string|null
      */
-    protected function parseToken(): ?string
+    public function parseToken(): ?string
     {
         $header = $this->request->hasHeader($this->headerName)
             ? $this->request->getHeaderLine($this->headerName)
@@ -40,14 +45,14 @@ class DefaultProvider implements ProviderInterface
         return null;
     }
 
+    /**
+     * @return Credentials
+     */
     public function getCredentials(): Credentials
     {
-        $authConfig = $this->config->get('auth', []);
-
         return new Credentials(
-            token:       $this->parseToken(),
-            appKey:      (string) ($authConfig['app_key'] ?? ''),
-            accessToken: (string) ($authConfig['access_token'] ?? ''),
+            $this->parseToken(), (string)($this->config['app_key'] ?? ''),
+            (string)($this->config['access_token'] ?? ''),
         );
     }
 }

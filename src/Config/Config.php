@@ -8,12 +8,19 @@ use Cxb\Hyperf\Easeus\Auth\Contract\ProviderInterface;
 use Cxb\Hyperf\Easeus\Auth\Provider\DefaultProvider;
 use function Hyperf\Support\make;
 
+/**
+ *
+ */
 class Config
 {
-    public function __construct(
-        private array $config = [],
-        private ?ProviderInterface $provider = null,
-    ) {
+    private ?ProviderInterface $provider;
+
+    /**
+     * @param array $config
+     */
+    public function __construct(private array $config)
+    {
+        $this->provider = null;
     }
 
     /**
@@ -24,9 +31,7 @@ class Config
         if ($this->provider !== null) {
             return $this->provider;
         }
-
         $providerClass = $this->get('provider');
-
         if (is_string($providerClass) && $providerClass !== '' && class_exists($providerClass)) {
             $instance = make($providerClass);
             if ($instance instanceof ProviderInterface) {
@@ -42,14 +47,14 @@ class Config
      */
     public function getAddress(): string
     {
-        return rtrim((string) $this->get('address'), '/');
+        return rtrim((string)$this->get('address'), '/');
     }
 
     /**
      * 通用配置读取
      *
-     * @param string $name    配置项名称
-     * @param mixed  $default 默认值
+     * @param string $name 配置项名称
+     * @param mixed $default 默认值
      * @return mixed
      */
     public function get(string $name, mixed $default = null): mixed
